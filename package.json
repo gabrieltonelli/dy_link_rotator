@@ -1,0 +1,10 @@
+{
+  "name": "link-rotator",
+  "version": "1.0.0",
+  "dependencies": {
+    "netlify-cli": "^17.0.0"
+  },
+  "scripts": {
+    "dev": "netlify dev"
+  }
+}
