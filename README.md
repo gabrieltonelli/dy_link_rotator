@@ -31,10 +31,26 @@ Para que el rotador funcione, debes configurar las siguientes variables de entor
 3.  Ve a `Site settings` > `Environment variables` y agrega las variables mencionadas arriba.
 4.  ¡Listo! Cualquier usuario que ingrese a la URL de tu sitio será redirigido automáticamente.
 
-## Visualización de Logs 📊
+## Visualización de Logs (CSV) 📊
 
-Los accesos se registran en los logs de Netlify (`Site settings` > `Functions` > `Edge Functions`). El formato del log es el siguiente:
+Dado que Netlify Edge Functions no tiene un sistema de archivos persistente, los logs de acceso se emiten a la consola en formato CSV. Puedes acceder a ellos de dos maneras:
 
+### 1. Desde el Panel de Netlify (Tiempo Real)
+1. Inicia sesión en [Netlify](https://app.netlify.com/).
+2. Selecciona tu sitio y ve a la pestaña **Logs**.
+3. En el menú lateral, selecciona **Edge Functions**.
+4. Verás las entradas etiquetadas como `ACCESS_LOG:`. Estas líneas contienen los datos en formato CSV.
+
+### 2. Exportar a un archivo local (CLI)
+Si tienes el [Netlify CLI](https://docs.netlify.com/cli/get-started/) instalado, puedes guardar los logs directamente en un archivo `.csv` en tu computadora:
+
+```bash
+# Reemplaza 'nombre-de-tu-sitio' por el nombre real en Netlify
+netlify logs:functions --edge -s nombre-de-tu-sitio > accesos.csv
+```
+
+### Formato de los datos
+El formato registrado es el siguiente:
 `"TIMESTAMP","IP","TARGET_LINK","USER_TYPE (NEW/PERSISTED)","USER_AGENT"`
 
 ## Desarrollo Local 💻
@@ -48,5 +64,3 @@ netlify dev
 
 Esto levantará un servidor local que respeta el archivo `netlify.toml` y emula el comportamiento de las Edge Functions.
 
----
-*Desarrollado con ❤️ para máxima simplicidad.*
